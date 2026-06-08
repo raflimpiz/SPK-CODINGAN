@@ -1,0 +1,532 @@
+
+<style>
+    @media (prefers-color-scheme: dark) {
+  body {
+    background-color: #d9d9eb;
+    color: #0a0a0a;
+  }
+
+  .hero {
+    background: #1e1a3a;
+    border-color: #3c3489;
+  }
+
+  .scard, .wcard, .form-wrap, .chart-section, .modal-bg {
+    background: #ed0785;
+    border-color: #ff0808;
+  }
+
+  .nav {
+    background: #16162a;
+  }
+
+  .nb.on {
+    background: #fafafa;
+  }
+
+  .kpi-purple { background: #1e1a3a; border-color: #3c3489; }
+  .kpi-teal   { background: #0d2620; border-color: #085041; }
+  .kpi-pink   { background: #2a1020; border-color: #72243e; }
+  .kpi-amber  { background: #241800; border-color: #633806; }
+}
+    
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,'Segoe UI',sans-serif)}
+
+.app{padding:1.25rem 1rem 2.5rem;max-width:680px;margin:0 auto}
+
+.hero{border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.25rem;background:#EEEDFE;border:0.5px solid #CECBF6;display:flex;align-items:center;justify-content:space-between}
+.hero-left h1{font-size:18px;font-weight:500;color:#3C3489}
+.hero-left p{font-size:12px;color:#534AB7;margin-top:3px}
+.hero-badge{background:#CECBF6;color:#3C3489;font-size:11px;padding:5px 13px;border-radius:20px;font-weight:500;border:0.5px solid #AFA9EC;display:flex;align-items:center;gap:5px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+.kpi{border-radius:var(--border-radius-lg);padding:12px 14px;border:0.5px solid transparent}
+.kpi-purple{background:#EEEDFE;border-color:#CECBF6}
+.kpi-teal{background:#E1F5EE;border-color:#9FE1CB}
+.kpi-pink{background:#FBEAF0;border-color:#F4C0D1}
+.kpi-amber{background:#FAEEDA;border-color:#FAC775}
+.kpi-num{font-size:20px;font-weight:500}
+.kpi-purple .kpi-num{color:#3C3489}
+.kpi-teal .kpi-num{color:#085041}
+.kpi-pink .kpi-num{color:#72243E}
+.kpi-amber .kpi-num{color:#633806}
+.kpi-lbl{font-size:11px;margin-top:3px}
+.kpi-purple .kpi-lbl{color:#534AB7}
+.kpi-teal .kpi-lbl{color:#0F6E56}
+.kpi-pink .kpi-lbl{color:#993556}
+.kpi-amber .kpi-lbl{color:#854F0B}
+
+.nav{display:flex;gap:5px;margin-bottom:1.25rem;padding:5px;background:var(--color-background-secondary);border-radius:var(--border-radius-lg)}
+.nb{flex:1;border:none;background:transparent;border-radius:10px;padding:9px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--font-sans);transition:all .18s;color:var(--color-text-secondary)}
+.nb i{font-size:17px}
+.nb span{font-size:10px}
+.nb.on{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary)}
+.nb.on.p{color:#5b21b6}
+.nb.on.t{color:#0F6E56}
+.nb.on.pk{color:#993556}
+.nb.on.a{color:#854F0B}
+.nb.on.b{color:#185FA5}
+.nb.on.g{color:#3B6D11}
+
+.pane{display:none}.pane.on{display:block}
+
+.scard{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:13px 15px;margin-bottom:9px;display:flex;align-items:center;gap:13px;transition:border-color .15s}
+.scard:hover{border-color:var(--color-border-secondary)}
+.ava{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;flex-shrink:0;border:0.5px solid transparent}
+.ava0{background:#EEEDFE;color:#3C3489;border-color:#CECBF6}
+.ava1{background:#E1F5EE;color:#085041;border-color:#9FE1CB}
+.ava2{background:#FBEAF0;color:#72243E;border-color:#F4C0D1}
+.ava3{background:#FAEEDA;color:#633806;border-color:#FAC775}
+.ava4{background:#E6F1FB;color:#0C447C;border-color:#B5D4F4}
+.ava5{background:#EAF3DE;color:#27500A;border-color:#C0DD97}
+.ava6{background:#FAECE7;color:#712B13;border-color:#F5C4B3}
+.sinfo{flex:1;min-width:0}
+.sname{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.stags{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.tg{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;display:inline-flex;align-items:center;gap:3px;border:0.5px solid transparent}
+.tg-h{background:#EEEDFE;color:#3C3489;border-color:#CECBF6}
+.tg-q{background:#E1F5EE;color:#085041;border-color:#9FE1CB}
+.tg-w{background:#FAEEDA;color:#633806;border-color:#FAC775}
+.sactions{display:flex;gap:6px;flex-shrink:0}
+.ibtn{border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 9px;cursor:pointer;font-size:13px;color:var(--color-text-secondary);transition:all .15s;font-family:var(--font-sans)}
+.ibtn:hover{background:#EEEDFE;color:#5b21b6;border-color:#CECBF6}
+.dbtn:hover{background:#FBEAF0;color:#993556;border-color:#F4C0D1}
+
+.modal-bg{background:rgba(120,110,160,0.12);border-radius:var(--border-radius-lg);padding:1.5rem;margin-top:10px;border:0.5px solid #CECBF6}
+.modal-title{font-size:14px;font-weight:500;color:#3C3489;margin-bottom:1rem;display:flex;align-items:center;gap:7px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:11px;color:var(--color-text-secondary);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg select{border:0.5px solid #CECBF6;border-radius:var(--border-radius-md);padding:8px 11px;font-size:13px;color:var(--color-text-primary);background:#FAFAFE;outline:none;font-family:var(--font-sans);transition:border .15s}
+.fg input:focus{border-color:#7F77DD;background:var(--color-background-primary)}
+.ferr{font-size:12px;color:#A32D2D;margin-top:8px;padding:8px 12px;background:#FCEBEB;border-radius:var(--border-radius-md);border:0.5px solid #F7C1C1;display:none}
+.abtn{width:100%;margin-top:12px;background:#7F77DD;color:#EEEDFE;border:none;border-radius:var(--border-radius-md);padding:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity .18s}
+.abtn:hover{opacity:.88}
+.cbtn{width:100%;margin-top:7px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:9px;font-size:13px;cursor:pointer;font-family:var(--font-sans);transition:opacity .18s}
+.cbtn:hover{opacity:.75}
+
+.wcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:10px}
+.wrow{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.wrow:last-of-type{margin-bottom:0}
+.wlbl{font-size:13px;color:var(--color-text-secondary);width:140px;flex-shrink:0;display:flex;align-items:center;gap:6px}
+.wlbl i{font-size:15px}
+.ws{flex:1}
+.ws-h{accent-color:#7F77DD}
+.ws-k{accent-color:#1D9E75}
+.ws-w{accent-color:#D4537E}
+.wval{font-size:13px;font-weight:500;width:36px;text-align:right}
+.wval-h{color:#3C3489}.wval-k{color:#085041}.wval-w{color:#72243E}
+.wtot{font-size:12px;padding-top:12px;border-top:0.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center;color:var(--color-text-secondary)}
+
+.jenis-row{display:flex;gap:8px;margin-bottom:1rem}
+.jenis-pill{font-size:11px;padding:4px 12px;border-radius:20px;border:0.5px solid transparent;cursor:pointer;font-family:var(--font-sans);font-weight:500;transition:all .15s}
+
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 12px;margin-bottom:12px}
+.search-bar i{color:var(--color-text-tertiary);font-size:15px;flex-shrink:0}
+.search-bar input{border:none;background:transparent;outline:none;font-size:13px;color:var(--color-text-primary);width:100%;font-family:var(--font-sans)}
+
+.sort-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.sort-btn{font-size:11px;padding:4px 10px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;gap:4px;transition:all .15s}
+.sort-btn.on{background:#EEEDFE;color:#3C3489;border-color:#CECBF6}
+
+.runbtn{width:100%;background:#E1F5EE;color:#085041;border:0.5px solid #9FE1CB;border-radius:var(--border-radius-lg);padding:12px;font-size:14px;font-weight:500;cursor:pointer;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-sans);transition:opacity .18s}
+.runbtn:hover{opacity:.8}
+.warnbox{background:#FAEEDA;color:#633806;border:0.5px solid #FAC775;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12px;margin-bottom:12px;display:none;align-items:center;gap:7px}
+
+.rcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:13px 15px;margin-bottom:9px;display:flex;align-items:center;gap:13px;transition:all .15s}
+.rcard.top1{border:2px solid #AFA9EC}
+.rnk{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0}
+.r1{background:#FAEEDA;color:#633806}.r2{background:#EEEDFE;color:#3C3489}.r3{background:#E1F5EE;color:#085041}.rx{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.rinfo{flex:1;min-width:0}
+.rname{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.rbar{height:6px;border-radius:10px;background:var(--color-background-secondary);margin-top:7px;overflow:hidden}
+.rbf-1{background:#AFA9EC}.rbf-2{background:#9FE1CB}.rbf-3{background:#F4C0D1}.rbf-x{background:#D3D1C7}
+.rscore{font-size:14px;font-weight:500;flex-shrink:0}
+.rs-1{color:#3C3489}.rs-2{color:#085041}.rs-3{color:#72243E}.rs-x{color:var(--color-text-secondary)}
+.btag{display:inline-flex;align-items:center;gap:3px;background:#FAEEDA;color:#633806;font-size:10px;padding:2px 7px;border-radius:20px;margin-left:6px;font-weight:500}
+
+.chart-section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:10px}
+.chart-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem;display:flex;align-items:center;gap:7px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.leg-dot{width:10px;height:10px;border-radius:2px}
+
+.hist-bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin-bottom:6px}
+.hbar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.hbar{width:100%;border-radius:4px 4px 0 0;transition:height .4s}
+.hbar-lbl{font-size:10px;color:var(--color-text-secondary);text-align:center}
+.hbar-val{font-size:10px;font-weight:500}
+
+.radar-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.radar-row{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.radar-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px}
+.radar-bars{display:flex;flex-direction:column;gap:3px}
+.mini-bar-row{display:flex;align-items:center;gap:6px}
+.mini-name{font-size:10px;color:var(--color-text-secondary);width:60px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-track{flex:1;height:5px;background:var(--color-background-primary);border-radius:10px;overflow:hidden}
+.mini-fill{height:100%;border-radius:10px}
+.mini-val{font-size:10px;font-weight:500;width:28px;text-align:right}
+
+.empty{text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:13px}
+.empty i{font-size:32px;display:block;margin-bottom:8px;opacity:.4}
+.sect-lbl{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.7px;font-weight:500;margin-bottom:10px}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:14px 0}
+
+.toast{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#3C3489;color:#EEEDFE;padding:8px 18px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99;white-space:nowrap}
+.toast.show{opacity:1}
+.rel{position:relative}
+@media(max-width:480px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr}.rbar{display:none}.radar-grid{grid-template-columns:1fr}}
+</style>
+
+<h2 style="position:absolute;left:-9999px">SPK Pemilihan Supplier UMKM – Metode Simple Additive Weighting</h2>
+<div class="app rel">
+
+<div class="hero">
+  <div class="hero-left">
+    <h1><i class="ti ti-building-store" aria-hidden="true" style="font-size:16px;margin-right:6px"></i>SPK Supplier UMKM</h1>
+    <p>Simple Additive Weighting · Sistem Pendukung Keputusan</p>
+  </div>
+  <div class="hero-badge"><i class="ti ti-sparkles" aria-hidden="true"></i>SAW v2.0</div>
+</div>
+
+<div class="kpi-grid" id="kpi-grid">
+  <div class="kpi kpi-purple"><div class="kpi-num" id="kn-count">4</div><div class="kpi-lbl"><i class="ti ti-building-store" aria-hidden="true" style="font-size:11px;margin-right:3px"></i>Total Supplier</div></div>
+  <div class="kpi kpi-teal"><div class="kpi-num" id="kn-best">–</div><div class="kpi-lbl"><i class="ti ti-trophy" aria-hidden="true" style="font-size:11px;margin-right:3px"></i>Terbaik</div></div>
+  <div class="kpi kpi-pink"><div class="kpi-num" id="kn-avg">–</div><div class="kpi-lbl"><i class="ti ti-math-avg" aria-hidden="true" style="font-size:11px;margin-right:3px"></i>Rata-rata V</div></div>
+  <div class="kpi kpi-amber"><div class="kpi-num" id="kn-range">–</div><div class="kpi-lbl"><i class="ti ti-arrows-diff" aria-hidden="true" style="font-size:11px;margin-right:3px"></i>Rentang V</div></div>
+</div>
+
+<div class="nav">
+  <button class="nb on p" onclick="go('daftar',this,0)"><i class="ti ti-list" aria-hidden="true"></i><span>Daftar</span></button>
+  <button class="nb" onclick="go('tambah',this,1)"><i class="ti ti-circle-plus" aria-hidden="true"></i><span>Tambah</span></button>
+  <button class="nb" onclick="go('bobot',this,2)"><i class="ti ti-sliders" aria-hidden="true"></i><span>Bobot</span></button>
+  <button class="nb" onclick="go('analisis',this,3)"><i class="ti ti-chart-dots-3" aria-hidden="true"></i><span>Analisis</span></button>
+  <button class="nb" onclick="go('grafik',this,4)"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Grafik</span></button>
+  <button class="nb" onclick="go('detail',this,5)"><i class="ti ti-table" aria-hidden="true"></i><span>Detail</span></button>
+</div>
+
+<div id="pane-daftar" class="pane on">
+  <div class="search-bar"><i class="ti ti-search" aria-hidden="true"></i><input id="q" placeholder="Cari supplier..." oninput="renderList()"></div>
+  <div class="sort-row">
+    <button class="sort-btn on" onclick="setSort('nama',this)"><i class="ti ti-sort-ascending-letters" aria-hidden="true"></i>Nama</button>
+    <button class="sort-btn" onclick="setSort('harga',this)"><i class="ti ti-tag" aria-hidden="true"></i>Harga</button>
+    <button class="sort-btn" onclick="setSort('kualitas',this)"><i class="ti ti-star" aria-hidden="true"></i>Kualitas</button>
+    <button class="sort-btn" onclick="setSort('waktu',this)"><i class="ti ti-clock" aria-hidden="true"></i>Waktu</button>
+  </div>
+  <div id="slist"></div>
+</div>
+
+<div id="pane-tambah" class="pane">
+  <div class="modal-bg">
+    <div class="modal-title"><i class="ti ti-building-plus" aria-hidden="true" style="color:#7F77DD;font-size:17px"></i>Tambah supplier baru</div>
+    <div class="fgrid">
+      <div class="fg full"><label>Nama supplier</label><input id="fn" type="text" placeholder="contoh: Supplier E"></div>
+      <div class="fg"><label>Harga (Rp/kg)</label><input id="fh" type="number" placeholder="9500" min="1"></div>
+      <div class="fg"><label>Skor kualitas (0–100)</label><input id="fk" type="number" placeholder="88" min="0" max="100"></div>
+      <div class="fg"><label>Skor ketepatan waktu (0–100)</label><input id="fw" type="number" placeholder="92" min="0" max="100"></div>
+      <div class="fg"><label>Kategori</label><select id="fcat"><option value="Lokal">Lokal</option><option value="Nasional">Nasional</option><option value="Impor">Impor</option></select></div>
+    </div>
+    <div id="ferr" class="ferr"></div>
+    <button class="abtn" onclick="addS()"><i class="ti ti-plus" aria-hidden="true"></i>Tambah Supplier</button>
+    <button class="cbtn" onclick="go('daftar',document.querySelectorAll('.nb')[0],0)"><i class="ti ti-x" aria-hidden="true"></i> Batal</button>
+  </div>
+</div>
+
+<div id="pane-bobot" class="pane">
+  <div class="wcard">
+    <div class="sect-lbl" style="margin-bottom:.75rem"><i class="ti ti-adjustments-horizontal" aria-hidden="true" style="font-size:13px;margin-right:4px"></i>Atur prioritas kriteria</div>
+    <div class="wrow">
+      <span class="wlbl" style="color:#3C3489"><i class="ti ti-tag" aria-hidden="true" style="color:#7F77DD"></i>Harga (cost)</span>
+      <input type="range" class="ws ws-h" id="wh" min="10" max="70" step="5" value="40" oninput="updW()">
+      <span class="wval wval-h" id="whv">40%</span>
+    </div>
+    <div class="wrow">
+      <span class="wlbl" style="color:#085041"><i class="ti ti-star" aria-hidden="true" style="color:#1D9E75"></i>Kualitas</span>
+      <input type="range" class="ws ws-k" id="wk" min="10" max="70" step="5" value="35" oninput="updW()">
+      <span class="wval wval-k" id="wkv">35%</span>
+    </div>
+    <div class="wrow">
+      <span class="wlbl" style="color:#72243E"><i class="ti ti-clock" aria-hidden="true" style="color:#D4537E"></i>Ketepatan waktu</span>
+      <input type="range" class="ws ws-w" id="ww" min="10" max="70" step="5" value="25" oninput="updW()">
+      <span class="wval wval-w" id="wwv">25%</span>
+    </div>
+    <div class="wtot"><span>Total bobot</span><span id="wtv" style="font-size:13px;font-weight:500;color:#085041">100%</span></div>
+  </div>
+  <div style="background:#EEEDFE;border-radius:var(--border-radius-md);padding:11px 14px;font-size:12px;color:#534AB7;display:flex;align-items:flex-start;gap:8px;border:0.5px solid #CECBF6">
+    <i class="ti ti-info-circle" aria-hidden="true" style="font-size:15px;flex-shrink:0;margin-top:1px"></i>
+    <span>Geser slider untuk mengatur prioritas tiap kriteria. <strong>Total harus tepat 100%</strong> sebelum menjalankan analisis SAW.</span>
+  </div>
+</div>
+
+<div id="pane-analisis" class="pane">
+  <button class="runbtn" onclick="runSAW()"><i class="ti ti-player-play" aria-hidden="true"></i>Jalankan Analisis SAW</button>
+  <div id="awarn" class="warnbox"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span id="awt">Minimal 2 supplier diperlukan.</span></div>
+  <div id="rlist"></div>
+</div>
+
+<div id="pane-grafik" class="pane">
+  <div class="chart-section">
+    <div class="chart-title" style="color:#3C3489"><i class="ti ti-chart-bar" aria-hidden="true" style="font-size:16px"></i>Perbandingan nilai preferensi (V)</div>
+    <div id="bar-chart-area"></div>
+  </div>
+  <div class="chart-section">
+    <div class="chart-title" style="color:#085041"><i class="ti ti-radar" aria-hidden="true" style="font-size:16px"></i>Radar kriteria per supplier</div>
+    <div class="radar-grid" id="radar-area"></div>
+  </div>
+  <div class="chart-section">
+    <div class="chart-title" style="color:#72243E"><i class="ti ti-chart-donut" aria-hidden="true" style="font-size:16px"></i>Distribusi rata-rata kualitas &amp; waktu</div>
+    <div id="donut-area" style="display:flex;gap:16px;flex-wrap:wrap"></div>
+  </div>
+  <button style="width:100%;background:#EEEDFE;color:#3C3489;border:0.5px solid #CECBF6;border-radius:var(--border-radius-md);padding:10px;font-size:13px;cursor:pointer;font-family:var(--font-sans);margin-top:4px" onclick="sendPrompt('Berikan analisis mendalam hasil SAW dan rekomendasi strategis untuk pemilihan supplier terbaik ↗')">Minta analisis mendalam oleh AI ↗</button>
+</div>
+
+<div id="pane-detail" class="pane">
+  <div class="chart-section">
+    <div class="chart-title" style="color:#633806"><i class="ti ti-table" aria-hidden="true" style="font-size:16px"></i>Tabel normalisasi &amp; skor lengkap</div>
+    <div id="detail-table" style="overflow-x:auto"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const AVA=['ava0','ava1','ava2','ava3','ava4','ava5','ava6'];
+const ACLR=['#3C3489','#085041','#72243E','#633806','#0C447C','#27500A','#712B13'];
+let data=[
+  {nama:'Supplier A',harga:10000,kualitas:85,waktu:90,kat:'Lokal'},
+  {nama:'Supplier B',harga:9000, kualitas:80,waktu:85,kat:'Nasional'},
+  {nama:'Supplier C',harga:11000,kualitas:90,waktu:95,kat:'Impor'},
+  {nama:'Supplier D',harga:8500, kualitas:75,waktu:80,kat:'Lokal'},
+];
+let sortKey='nama',lastScored=[];
+
+function initials(n){return n.split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2)}
+function fmt(n){return Number(n).toLocaleString('id-ID')}
+function clamp(v,mn,mx){return Math.max(mn,Math.min(mx,v))}
+
+function renderList(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  let d=[...data].filter(s=>s.nama.toLowerCase().includes(q));
+  if(sortKey==='nama') d.sort((a,b)=>a.nama.localeCompare(b.nama));
+  else d.sort((a,b)=>sortKey==='harga'?a.harga-b.harga:b[sortKey]-a[sortKey]);
+  document.getElementById('kn-count').textContent=data.length;
+  const el=document.getElementById('slist');
+  if(!d.length){el.innerHTML='<div class="empty"><i class="ti ti-building-off" aria-hidden="true"></i>Tidak ada supplier ditemukan.</div>';return}
+  el.innerHTML=d.map(s=>{
+    const i=data.indexOf(s);
+    return`<div class="scard">
+      <div class="ava ${AVA[i%7]}">${initials(s.nama)}</div>
+      <div class="sinfo">
+        <div class="sname">${s.nama} <span style="font-size:10px;background:#F1EFE8;color:#5F5E5A;padding:1px 7px;border-radius:20px;font-weight:400">${s.kat}</span></div>
+        <div class="stags">
+          <span class="tg tg-h"><i class="ti ti-tag" aria-hidden="true" style="font-size:10px"></i>Rp ${fmt(s.harga)}/kg</span>
+          <span class="tg tg-q"><i class="ti ti-star" aria-hidden="true" style="font-size:10px"></i>Kualitas ${s.kualitas}</span>
+          <span class="tg tg-w"><i class="ti ti-clock" aria-hidden="true" style="font-size:10px"></i>Waktu ${s.waktu}</span>
+        </div>
+      </div>
+      <div class="sactions">
+        <button class="ibtn" onclick="editS(${i})" aria-label="Edit ${s.nama}"><i class="ti ti-edit" aria-hidden="true"></i></button>
+        <button class="ibtn dbtn" onclick="delS(${i})" aria-label="Hapus ${s.nama}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+      </div>
+    </div>`
+  }).join('');
+}
+
+function delS(i){const nm=data[i].nama;data.splice(i,1);renderList();clearKPI();toast(`'${nm}' dihapus`)}
+
+function editS(i){
+  const s=data[i];
+  document.getElementById('fn').value=s.nama;
+  document.getElementById('fh').value=s.harga;
+  document.getElementById('fk').value=s.kualitas;
+  document.getElementById('fw').value=s.waktu;
+  document.getElementById('fcat').value=s.kat;
+  data.splice(i,1);
+  go('tambah',document.querySelectorAll('.nb')[1],1);
+  toast('Edit data – simpan ulang untuk memperbarui');
+}
+
+function addS(){
+  const n=document.getElementById('fn').value.trim();
+  const h=parseFloat(document.getElementById('fh').value);
+  const k=parseFloat(document.getElementById('fk').value);
+  const w=parseFloat(document.getElementById('fw').value);
+  const kat=document.getElementById('fcat').value;
+  const err=document.getElementById('ferr');
+  let msg='';
+  if(!n) msg='Nama supplier tidak boleh kosong.';
+  else if(data.find(s=>s.nama===n)) msg=`Nama '${n}' sudah digunakan.`;
+  else if(isNaN(h)||h<=0) msg='Harga harus angka positif.';
+  else if(isNaN(k)||k<0||k>100) msg='Skor kualitas harus 0–100.';
+  else if(isNaN(w)||w<0||w>100) msg='Skor waktu harus 0–100.';
+  if(msg){err.textContent=msg;err.style.display='block';return}
+  err.style.display='none';
+  data.push({nama:n,harga:h,kualitas:k,waktu:w,kat});
+  ['fn','fh','fk','fw'].forEach(id=>document.getElementById(id).value='');
+  clearKPI();
+  toast(`'${n}' berhasil ditambahkan!`);
+  go('daftar',document.querySelectorAll('.nb')[0],0);
+}
+
+function setSort(k,btn){
+  sortKey=k;
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderList();
+}
+
+function getW(){return{h:+document.getElementById('wh').value,k:+document.getElementById('wk').value,w:+document.getElementById('ww').value}}
+function updW(){
+  const b=getW();
+  document.getElementById('whv').textContent=b.h+'%';
+  document.getElementById('wkv').textContent=b.k+'%';
+  document.getElementById('wwv').textContent=b.w+'%';
+  const t=b.h+b.k+b.w,tv=document.getElementById('wtv');
+  tv.textContent=t+'%';tv.style.color=t===100?'#085041':'#A32D2D';
+}
+
+function calcSAW(){
+  const b=getW();
+  const wh=b.h/100,wk=b.k/100,ww=b.w/100;
+  const minH=Math.min(...data.map(s=>s.harga));
+  const maxQ=Math.max(...data.map(s=>s.kualitas));
+  const maxW=Math.max(...data.map(s=>s.waktu));
+  return data.map(s=>{
+    const rh=minH/s.harga,rk=s.kualitas/maxQ,rw=s.waktu/maxW;
+    return{...s,rh,rk,rw,v:wh*rh+wk*rk+ww*rw};
+  }).sort((a,b)=>b.v-a.v);
+}
+
+function runSAW(){
+  const warn=document.getElementById('awarn'),aw=document.getElementById('awt'),rl=document.getElementById('rlist');
+  if(data.length<2){aw.textContent='Minimal 2 supplier diperlukan.';warn.style.display='flex';rl.innerHTML='';return}
+  const b=getW();
+  if(b.h+b.k+b.w!==100){aw.textContent='Total bobot harus 100%. Sesuaikan di tab Bobot.';warn.style.display='flex';rl.innerHTML='';return}
+  warn.style.display='none';
+  lastScored=calcSAW();
+  const maxV=lastScored[0].v,minV=lastScored[lastScored.length-1].v;
+  const avgV=lastScored.reduce((s,x)=>s+x.v,0)/lastScored.length;
+  document.getElementById('kn-best').textContent=lastScored[0].nama.replace('Supplier ','S.');
+  document.getElementById('kn-avg').textContent=avgV.toFixed(3);
+  document.getElementById('kn-range').textContent=(maxV-minV).toFixed(3);
+  const RCLS=['r1','r2','r3','rx'],RBCLS=['rbf-1','rbf-2','rbf-3','rbf-x'],RSCLS=['rs-1','rs-2','rs-3','rs-x'];
+  rl.innerHTML='<p class="sect-lbl">Hasil perangkingan SAW</p>'+lastScored.map((s,i)=>{
+    const rc=i<3?RCLS[i]:RCLS[3],rbc=i<3?RBCLS[i]:RBCLS[3],rsc=i<3?RSCLS[i]:RSCLS[3];
+    const pct=Math.round((s.v/maxV)*100);
+    return`<div class="rcard${i===0?' top1':''}">
+      <div class="rnk ${rc}">${i+1}</div>
+      <div class="rinfo">
+        <div class="rname">${s.nama}${i===0?'<span class="btag"><i class="ti ti-trophy" aria-hidden="true" style="font-size:10px"></i>Terbaik</span>':''}</div>
+        <div class="rbar"><div class="${rbc}" style="height:100%;width:${pct}%;border-radius:10px;transition:width .5s"></div></div>
+      </div>
+      <div class="rscore ${rsc}">${s.v.toFixed(4)}</div>
+    </div>`
+  }).join('');
+  renderGrafik();
+  renderDetail();
+}
+
+function renderGrafik(){
+  if(!lastScored.length) return;
+  const BCOL=['#AFA9EC','#9FE1CB','#F4C0D1','#FAC775','#85B7EB','#C0DD97','#F0997B'];
+  const ba=document.getElementById('bar-chart-area');
+  const maxV=Math.max(...lastScored.map(s=>s.v));
+  ba.innerHTML=`<div class="hist-bars">
+    ${lastScored.map((s,i)=>{
+      const h=Math.round((s.v/maxV)*100);
+      return`<div class="hbar-wrap">
+        <span class="hbar-val" style="color:${ACLR[i%7]}">${s.v.toFixed(3)}</span>
+        <div class="hbar" style="height:${h}%;background:${BCOL[i%7]}"></div>
+        <span class="hbar-lbl">${s.nama.replace('Supplier ','S.')}</span>
+      </div>`
+    }).join('')}
+  </div>`;
+  const ra=document.getElementById('radar-area');
+  const CRIT=[{k:'harga',lbl:'Harga (norm)',col:'#7F77DD',inv:true},{k:'kualitas',lbl:'Kualitas',col:'#1D9E75'},{k:'waktu',lbl:'Ketepatan Waktu',col:'#D4537E'}];
+  ra.innerHTML=CRIT.map(c=>{
+    const vals=lastScored.map(s=>c.inv?s.rh:(c.k==='kualitas'?s.rk:s.rw));
+    const maxV2=Math.max(...vals)||1;
+    return`<div class="radar-row">
+      <div class="radar-label" style="color:${c.col};font-weight:500"><i class="ti ti-${c.k==='harga'?'tag':c.k==='kualitas'?'star':'clock'}" aria-hidden="true" style="font-size:12px;margin-right:4px"></i>${c.lbl}</div>
+      <div class="radar-bars">
+        ${lastScored.map((s,i)=>{
+          const v=vals[i];
+          const pct=Math.round((v/maxV2)*100);
+          return`<div class="mini-bar-row">
+            <span class="mini-name">${s.nama.replace('Supplier ','S.')}</span>
+            <div class="mini-track"><div class="mini-fill" style="width:${pct}%;background:${c.col}"></div></div>
+            <span class="mini-val" style="color:${c.col}">${v.toFixed(2)}</span>
+          </div>`
+        }).join('')}
+      </div>
+    </div>`
+  }).join('');
+  const da=document.getElementById('donut-area');
+  const avgQ=Math.round(data.reduce((s,x)=>s+x.kualitas,0)/data.length);
+  const avgW=Math.round(data.reduce((s,x)=>s+x.waktu,0)/data.length);
+  da.innerHTML=`
+    <div style="flex:1;min-width:120px;background:#E1F5EE;border-radius:var(--border-radius-md);padding:14px;text-align:center;border:0.5px solid #9FE1CB">
+      <div style="font-size:28px;font-weight:500;color:#085041">${avgQ}</div>
+      <div style="font-size:12px;color:#0F6E56;margin-top:3px"><i class="ti ti-star" aria-hidden="true" style="font-size:12px"></i> Rata-rata kualitas</div>
+    </div>
+    <div style="flex:1;min-width:120px;background:#FAEEDA;border-radius:var(--border-radius-md);padding:14px;text-align:center;border:0.5px solid #FAC775">
+      <div style="font-size:28px;font-weight:500;color:#633806">${avgW}</div>
+      <div style="font-size:12px;color:#854F0B;margin-top:3px"><i class="ti ti-clock" aria-hidden="true" style="font-size:12px"></i> Rata-rata waktu</div>
+    </div>
+    <div style="flex:1;min-width:120px;background:#EEEDFE;border-radius:var(--border-radius-md);padding:14px;text-align:center;border:0.5px solid #CECBF6">
+      <div style="font-size:28px;font-weight:500;color:#3C3489">${fmt(Math.round(data.reduce((s,x)=>s+x.harga,0)/data.length))}</div>
+      <div style="font-size:12px;color:#534AB7;margin-top:3px"><i class="ti ti-tag" aria-hidden="true" style="font-size:12px"></i> Rata-rata harga</div>
+    </div>`;
+}
+
+function renderDetail(){
+  if(!lastScored.length) return;
+  const dt=document.getElementById('detail-table');
+  const HDR=['Supplier','r Harga','r Kualitas','r Waktu','V Harga','V Kualitas','V Waktu','Total V'];
+  const b=getW();
+  const wh=b.h/100,wk=b.k/100,ww=b.w/100;
+  dt.innerHTML=`<table style="width:100%;font-size:11px;border-collapse:collapse;min-width:480px">
+    <thead><tr>${HDR.map(h=>`<th style="text-align:left;padding:6px 8px;background:#EEEDFE;color:#3C3489;font-weight:500;border-bottom:0.5px solid #CECBF6">${h}</th>`).join('')}</tr></thead>
+    <tbody>${lastScored.map((s,i)=>`<tr style="background:${i%2===0?'var(--color-background-secondary)':'var(--color-background-primary)'}">
+      <td style="padding:6px 8px;font-weight:500;color:var(--color-text-primary)">${s.nama}</td>
+      <td style="padding:6px 8px;color:#3C3489">${s.rh.toFixed(4)}</td>
+      <td style="padding:6px 8px;color:#085041">${s.rk.toFixed(4)}</td>
+      <td style="padding:6px 8px;color:#72243E">${s.rw.toFixed(4)}</td>
+      <td style="padding:6px 8px;color:#3C3489">${(wh*s.rh).toFixed(4)}</td>
+      <td style="padding:6px 8px;color:#085041">${(wk*s.rk).toFixed(4)}</td>
+      <td style="padding:6px 8px;color:#72243E">${(ww*s.rw).toFixed(4)}</td>
+      <td style="padding:6px 8px;font-weight:500;color:${i===0?'#3C3489':'var(--color-text-primary)'}">${s.v.toFixed(4)}${i===0?' ★':''}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function clearKPI(){
+  ['kn-best','kn-avg','kn-range'].forEach(id=>document.getElementById(id).textContent='–');
+  lastScored=[];
+  document.getElementById('rlist').innerHTML='';
+  document.getElementById('bar-chart-area').innerHTML='';
+  document.getElementById('radar-area').innerHTML='';
+  document.getElementById('donut-area').innerHTML='';
+  document.getElementById('detail-table').innerHTML='';
+}
+
+const CLS_MAP=['p','t','pk','a','b','g'];
+function go(name,btn,idx){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>{b.classList.remove('on');CLS_MAP.forEach(c=>b.classList.remove(c))});
+  document.getElementById('pane-'+name).classList.add('on');
+  btn.classList.add('on');btn.classList.add(CLS_MAP[idx]||'p');
+  if(name==='daftar') renderList();
+  if(name==='grafik'&&lastScored.length) renderGrafik();
+  if(name==='detail'&&lastScored.length) renderDetail();
+}
+
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+renderList();
+</script>
