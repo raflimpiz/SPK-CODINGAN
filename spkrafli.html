@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPK Supplier UMKM – SAW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    :root {
+      --bg:       #1a1a1a;
+      --bg2:      #242424;
+      --bg3:      #2e2e2e;
+      --card:     #2a2a2a;
+      --border:   rgba(255,255,255,0.10);
+      --border2:  rgba(255,255,255,0.20);
+      --txt:      #f0f0f0;
+      --txt2:     #b0b0b0;
+      --txt3:     #707070;
+      --accent:   #d4d4d4;
+      --radius:   14px;
+      --radius-sm:8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      min-height: 100vh;
+    }
+    .app { padding: 1.5rem 1rem 3rem; max-width: 700px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    .hero {
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+      background: var(--bg2);
+      border: 0.5px solid var(--border2);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .hero-left h1 { font-size: 17px; font-weight: 700; color: var(--txt); letter-spacing: -0.2px; }
+    .hero-left p  { font-size: 12px; color: var(--txt2); margin-top: 3px; font-weight: 400; }
+    .hero-badge {
+      background: var(--bg3); color: var(--accent); font-size: 11px;
+      padding: 5px 14px; border-radius: 30px; font-weight: 600;
+      border: 0.5px solid var(--border2); display: flex; align-items: center; gap: 5px;
+    }
+
+    /* ── KPI ── */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 1.25rem; }
+    .kpi { border-radius: var(--radius); padding: 14px; background: var(--bg2); border: 0.5px solid var(--border); }
+    .kpi-num { font-size: 20px; font-weight: 700; color: var(--txt); }
+    .kpi-lbl { font-size: 11px; color: var(--txt2); margin-top: 4px; font-weight: 400; }
+
+    /* ── NAV ── */
+    .nav {
+      display: flex; gap: 6px; margin-bottom: 1.25rem;
+      padding: 6px; background: var(--bg2);
+      border-radius: var(--radius); border: 0.5px solid var(--border);
+    }
+    .nb {
+      flex: 1; border: 0.5px solid transparent; background: transparent;
+      border-radius: var(--radius-sm); padding: 8px 4px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-family: 'Open Sans', sans-serif; transition: all .18s; color: var(--txt2);
+    }
+    .nb i { font-size: 16px; }
+    .nb span { font-size: 10px; font-weight: 600; }
+    .nb.on {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.60);
+      color: #ffffff;
+      border-radius: var(--radius);
+    }
+
+    .pane { display: none; } .pane.on { display: block; }
+
+    /* ── SUPPLIER CARD ── */
+    .scard {
+      background: var(--card); border-radius: var(--radius);
+      border: 0.5px solid var(--border); padding: 14px 16px;
+      margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
+      transition: border-color .15s;
+    }
+    .scard:hover { border-color: var(--border2); }
+    .ava {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; flex-shrink: 0;
+      background: var(--bg3); color: var(--accent);
+      border: 0.5px solid var(--border2);
+    }
+    .sinfo { flex: 1; min-width: 0; }
+    .sname { font-size: 14px; font-weight: 700; color: var(--txt); }
+    .stags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .tg {
+      font-size: 11px; padding: 3px 10px; border-radius: 30px;
+      font-weight: 600; display: inline-flex; align-items: center; gap: 3px;
+      background: var(--bg3); color: var(--txt2); border: 0.5px solid var(--border);
+    }
+    .sactions { display: flex; gap: 6px; flex-shrink: 0; }
+    .ibtn {
+      border: 0.5px solid var(--border2); background: var(--bg3);
+      border-radius: var(--radius-sm); padding: 6px 14px; cursor: pointer;
+      font-size: 12px; color: var(--txt2); transition: all .15s;
+      font-family: 'Open Sans', sans-serif; font-weight: 600;
+    }
+    .ibtn:hover { background: var(--bg); color: var(--txt); border-color: var(--accent); }
+    .dbtn:hover { color: #f08080; border-color: #f08080; }
+
+    /* ── FORM ── */
+    .modal-bg {
+      background: var(--bg2); border-radius: var(--radius);
+      padding: 1.5rem; border: 0.5px solid var(--border);
+    }
+    .modal-title { font-size: 15px; font-weight: 700; color: var(--txt); margin-bottom: 1rem; display: flex; align-items: center; gap: 7px; }
+    .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fg { display: flex; flex-direction: column; gap: 4px; }
+    .fg.full { grid-column: 1 / -1; }
+    .fg label { font-size: 11px; color: var(--txt2); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+    .fg input, .fg select {
+      border: 0.5px solid var(--border2); border-radius: var(--radius-sm);
+      padding: 9px 12px; font-size: 13px; color: var(--txt);
+      background: var(--bg3); outline: none;
+      font-family: 'Open Sans', sans-serif; transition: border .15s; font-weight: 600;
+    }
+    .fg input:focus { border-color: var(--accent); }
+    .fg select option { background: var(--bg3); }
+    .ferr {
+      font-size: 12px; color: #f08080; margin-top: 8px; padding: 8px 12px;
+      background: rgba(240,128,128,0.10); border-radius: var(--radius-sm);
+      border: 0.5px solid rgba(240,128,128,0.3); display: none;
+    }
+    .abtn {
+      width: 100%; margin-top: 12px; background: var(--txt2); color: var(--bg);
+      border: none; border-radius: var(--radius); padding: 11px; font-size: 13px;
+      font-weight: 700; cursor: pointer; font-family: 'Open Sans', sans-serif;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: opacity .18s;
+    }
+    .abtn:hover { opacity: .85; }
+    .cbtn {
+      width: 100%; margin-top: 7px; background: transparent; color: var(--txt2);
+      border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px;
+      font-size: 13px; cursor: pointer; font-family: 'Open Sans', sans-serif;
+      font-weight: 600; transition: opacity .18s;
+    }
+    .cbtn:hover { opacity: .7; }
+
+    /* ── BOBOT ── */
+    .wcard {
+      background: var(--card); border: 0.5px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 10px;
+    }
+    .wrow { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .wrow:last-of-type { margin-bottom: 0; }
+    .wlbl { font-size: 13px; color: var(--txt2); width: 140px; flex-shrink: 0; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .ws { flex: 1; accent-color: var(--accent); }
+    .wval { font-size: 13px; font-weight: 700; color: var(--txt); width: 36px; text-align: right; }
+    .wtot {
+      font-size: 12px; padding-top: 12px; border-top: 0.5px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; color: var(--txt2);
+      font-weight: 600;
+    }
+    .info-box {
+      border-radius: var(--radius-sm); padding: 11px 14px; font-size: 12px;
+      display: flex; align-items: flex-start; gap: 8px;
+      border: 0.5px solid var(--border); background: var(--bg2); color: var(--txt2); font-weight: 400;
+    }
+
+    /* ── SEARCH & SORT ── */
+    .search-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg2); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 9px 13px; margin-bottom: 12px;
+    }
+    .search-bar i { color: var(--txt3); font-size: 15px; flex-shrink: 0; }
+    .search-bar input { border: none; background: transparent; outline: none; font-size: 13px; color: var(--txt); width: 100%; font-family: 'Open Sans', sans-serif; font-weight: 600; }
+    .search-bar input::placeholder { color: var(--txt3); font-weight: 400; }
+    .sort-row { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .sort-btn {
+      font-size: 11px; padding: 5px 12px; border-radius: 30px;
+      border: 0.5px solid var(--border); background: var(--bg2);
+      color: var(--txt2); cursor: pointer; font-family: 'Open Sans', sans-serif;
+      display: flex; align-items: center; gap: 4px; transition: all .15s; font-weight: 600;
+    }
+    .sort-btn.on { background: var(--bg3); color: var(--txt); border-color: var(--border2); }
+
+    /* ── ANALISIS ── */
+    .runbtn {
+      width: 100%; background: var(--bg2); color: var(--txt);
+      border: 0.5px solid var(--border2); border-radius: var(--radius);
+      padding: 13px; font-size: 14px; font-weight: 700; cursor: pointer;
+      margin-bottom: 1.25rem; display: flex; align-items: center;
+      justify-content: center; gap: 8px; font-family: 'Open Sans', sans-serif;
+      transition: opacity .18s;
+    }
+    .runbtn:hover { opacity: .8; }
+    .warnbox {
+      background: rgba(240,190,80,0.10); color: #f0be50;
+      border: 0.5px solid rgba(240,190,80,0.3); border-radius: var(--radius-sm);
+      padding: 10px 14px; font-size: 12px; margin-bottom: 12px;
+      display: none; align-items: center; gap: 7px; font-weight: 600;
+    }
+    .rcard {
+      background: var(--card); border: 0.5px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 14px; transition: all .15s;
+    }
+    .rcard.top1 { border: 1.5px solid rgba(255,255,255,0.40); }
+    .rnk {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; flex-shrink: 0;
+      background: var(--bg3); color: var(--txt); border: 0.5px solid var(--border2);
+    }
+    .rnk-1 { background: var(--txt); color: var(--bg); }
+    .rinfo { flex: 1; min-width: 0; }
+    .rname { font-size: 14px; font-weight: 700; color: var(--txt); }
+    .rbar { height: 5px; border-radius: 10px; background: var(--bg3); margin-top: 7px; overflow: hidden; }
+    .rbar-fill { height: 100%; border-radius: 10px; background: var(--txt2); transition: width .5s; }
+    .rbar-fill-1 { background: var(--txt); }
+    .rscore { font-size: 14px; font-weight: 700; color: var(--txt); flex-shrink: 0; }
+    .btag {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--txt); color: var(--bg); font-size: 10px;
+      padding: 2px 8px; border-radius: 20px; margin-left: 6px; font-weight: 700;
+    }
+
+    /* ── CHART ── */
+    .chart-section {
+      background: var(--card); border: 0.5px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem; margin-bottom: 10px;
+    }
+    .chart-title { font-size: 13px; font-weight: 700; color: var(--txt); margin-bottom: 1rem; display: flex; align-items: center; gap: 7px; }
+    .hist-bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-bottom: 6px; }
+    .hbar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .hbar { width: 100%; border-radius: 6px 6px 0 0; transition: height .4s; }
+    .hbar-lbl { font-size: 10px; color: var(--txt2); text-align: center; font-weight: 600; }
+    .hbar-val { font-size: 10px; font-weight: 700; color: var(--txt); }
+    .radar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .radar-row { background: var(--bg2); border-radius: var(--radius-sm); padding: 10px 12px; }
+    .radar-label { font-size: 11px; color: var(--txt2); margin-bottom: 5px; font-weight: 700; }
+    .mini-bar-row { display: flex; align-items: center; gap: 6px; }
+    .mini-name { font-size: 10px; color: var(--txt2); width: 60px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .mini-track { flex: 1; height: 5px; background: var(--bg3); border-radius: 10px; overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 10px; background: var(--txt2); }
+    .mini-val { font-size: 10px; font-weight: 700; color: var(--txt); width: 28px; text-align: right; }
+
+    /* ── MISC ── */
+    .sect-lbl { font-size: 11px; color: var(--txt3); text-transform: uppercase; letter-spacing: .7px; font-weight: 700; margin-bottom: 10px; }
+    .empty { text-align: center; padding: 2.5rem 1rem; color: var(--txt3); font-size: 13px; font-weight: 400; }
+    .empty i { font-size: 32px; display: block; margin-bottom: 8px; opacity: .4; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: var(--txt); color: var(--bg); padding: 9px 20px;
+      border-radius: 30px; font-size: 12px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 999; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+
+    @media(max-width:480px){
+      .kpi-grid { grid-template-columns: repeat(2,1fr); }
+      .fgrid { grid-template-columns: 1fr; }
+      .rbar { display: none; }
+      .radar-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="hero">
+    <div class="hero-left">
+      <h1><i class="ti ti-building-store" style="font-size:16px;margin-right:6px"></i>SPK Supplier UMKM</h1>
+      <p>Simple Additive Weighting · Sistem Pendukung Keputusan</p>
+    </div>
+    <div class="hero-badge"><i class="ti ti-sparkles"></i>SAW v2.0</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-num" id="kn-count">4</div><div class="kpi-lbl"><i class="ti ti-building-store" style="font-size:11px;margin-right:3px"></i>Total supplier</div></div>
+    <div class="kpi"><div class="kpi-num" id="kn-best">–</div><div class="kpi-lbl"><i class="ti ti-trophy" style="font-size:11px;margin-right:3px"></i>Terbaik</div></div>
+    <div class="kpi"><div class="kpi-num" id="kn-avg">–</div><div class="kpi-lbl"><i class="ti ti-math-avg" style="font-size:11px;margin-right:3px"></i>Rata-rata V</div></div>
+    <div class="kpi"><div class="kpi-num" id="kn-range">–</div><div class="kpi-lbl"><i class="ti ti-arrows-diff" style="font-size:11px;margin-right:3px"></i>Rentang V</div></div>
+  </div>
+
+  <div class="nav">
+    <button class="nb on" onclick="go('daftar',this)"><i class="ti ti-list"></i><span>Daftar</span></button>
+    <button class="nb" onclick="go('tambah',this)"><i class="ti ti-circle-plus"></i><span>Tambah</span></button>
+    <button class="nb" onclick="go('bobot',this)"><i class="ti ti-sliders"></i><span>Bobot</span></button>
+    <button class="nb" onclick="go('analisis',this)"><i class="ti ti-chart-dots-3"></i><span>Analisis</span></button>
+    <button class="nb" onclick="go('grafik',this)"><i class="ti ti-chart-bar"></i><span>Grafik</span></button>
+    <button class="nb" onclick="go('detail',this)"><i class="ti ti-table"></i><span>Detail</span></button>
+  </div>
+
+  <!-- DAFTAR -->
+  <div id="pane-daftar" class="pane on">
+    <div class="search-bar"><i class="ti ti-search"></i><input id="q" placeholder="Cari supplier..." oninput="renderList()"></div>
+    <div class="sort-row">
+      <button class="sort-btn on" onclick="setSort('nama',this)"><i class="ti ti-sort-ascending-letters"></i>Nama</button>
+      <button class="sort-btn" onclick="setSort('harga',this)"><i class="ti ti-tag"></i>Harga</button>
+      <button class="sort-btn" onclick="setSort('kualitas',this)"><i class="ti ti-star"></i>Kualitas</button>
+      <button class="sort-btn" onclick="setSort('waktu',this)"><i class="ti ti-clock"></i>Waktu</button>
+    </div>
+    <div id="slist"></div>
+  </div>
+
+  <!-- TAMBAH -->
+  <div id="pane-tambah" class="pane">
+    <div class="modal-bg">
+      <div class="modal-title"><i class="ti ti-building-plus" style="font-size:17px"></i>Tambah supplier baru</div>
+      <div class="fgrid">
+        <div class="fg full"><label>Nama supplier</label><input id="fn" type="text" placeholder="contoh: Supplier E"></div>
+        <div class="fg"><label>Harga (Rp/kg)</label><input id="fh" type="number" placeholder="9500" min="1"></div>
+        <div class="fg"><label>Skor kualitas (0–100)</label><input id="fk" type="number" placeholder="88" min="0" max="100"></div>
+        <div class="fg"><label>Skor ketepatan waktu (0–100)</label><input id="fw" type="number" placeholder="92" min="0" max="100"></div>
+        <div class="fg"><label>Kategori</label>
+          <select id="fcat">
+            <option value="Lokal">Lokal</option>
+            <option value="Nasional">Nasional</option>
+            <option value="Impor">Impor</option>
+          </select>
+        </div>
+      </div>
+      <div id="ferr" class="ferr"></div>
+      <button class="abtn" onclick="addS()"><i class="ti ti-plus"></i>Tambah Supplier</button>
+      <button class="cbtn" onclick="go('daftar',document.querySelectorAll('.nb')[0])">Batal</button>
+    </div>
+  </div>
+
+  <!-- BOBOT -->
+  <div id="pane-bobot" class="pane">
+    <div class="wcard">
+      <div class="sect-lbl" style="margin-bottom:.75rem"><i class="ti ti-adjustments-horizontal" style="font-size:13px;margin-right:4px"></i>Atur prioritas kriteria</div>
+      <div class="wrow">
+        <span class="wlbl"><i class="ti ti-tag" style="font-size:14px"></i>Harga (cost)</span>
+        <input type="range" class="ws" id="wh" min="10" max="70" step="5" value="40" oninput="updW()">
+        <span class="wval" id="whv">40%</span>
+      </div>
+      <div class="wrow">
+        <span class="wlbl"><i class="ti ti-star" style="font-size:14px"></i>Kualitas</span>
+        <input type="range" class="ws" id="wk" min="10" max="70" step="5" value="35" oninput="updW()">
+        <span class="wval" id="wkv">35%</span>
+      </div>
+      <div class="wrow">
+        <span class="wlbl"><i class="ti ti-clock" style="font-size:14px"></i>Ketepatan waktu</span>
+        <input type="range" class="ws" id="ww" min="10" max="70" step="5" value="25" oninput="updW()">
+        <span class="wval" id="wwv">25%</span>
+      </div>
+      <div class="wtot"><span>Total bobot</span><span id="wtv" style="font-size:13px;font-weight:700">100%</span></div>
+    </div>
+    <div class="info-box">
+      <i class="ti ti-info-circle" style="font-size:15px;flex-shrink:0;margin-top:1px"></i>
+      <span>Geser slider untuk mengatur prioritas tiap kriteria. Total harus tepat <strong style="color:var(--txt)">100%</strong> sebelum menjalankan analisis SAW.</span>
+    </div>
+  </div>
+
+  <!-- ANALISIS -->
+  <div id="pane-analisis" class="pane">
+    <button class="runbtn" onclick="runSAW()"><i class="ti ti-player-play"></i>Jalankan Analisis SAW</button>
+    <div id="awarn" class="warnbox"><i class="ti ti-alert-triangle"></i><span id="awt">Minimal 2 supplier diperlukan.</span></div>
+    <div id="rlist"></div>
+  </div>
+
+  <!-- GRAFIK -->
+  <div id="pane-grafik" class="pane">
+    <div class="chart-section">
+      <div class="chart-title"><i class="ti ti-chart-bar" style="font-size:16px"></i>Perbandingan nilai preferensi (V)</div>
+      <div id="bar-chart-area"></div>
+    </div>
+    <div class="chart-section">
+      <div class="chart-title"><i class="ti ti-radar" style="font-size:16px"></i>Radar kriteria per supplier</div>
+      <div class="radar-grid" id="radar-area"></div>
+    </div>
+    <div class="chart-section">
+      <div class="chart-title"><i class="ti ti-chart-donut" style="font-size:16px"></i>Distribusi rata-rata kriteria</div>
+      <div id="donut-area" style="display:flex;gap:12px;flex-wrap:wrap"></div>
+    </div>
+  </div>
+
+  <!-- DETAIL -->
+  <div id="pane-detail" class="pane">
+    <div class="chart-section">
+      <div class="chart-title"><i class="ti ti-table" style="font-size:16px"></i>Tabel normalisasi &amp; skor lengkap</div>
+      <div id="detail-table" style="overflow-x:auto"></div>
+    </div>
+  </div>
+
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const SHADES=['#5a5a5a','#6a6a6a','#7a7a7a','#4a4a4a','#505050','#606060','#555555'];
+let data=[
+  {nama:'Supplier A',harga:10000,kualitas:85,waktu:90,kat:'Lokal'},
+  {nama:'Supplier B',harga:9000, kualitas:80,waktu:85,kat:'Nasional'},
+  {nama:'Supplier C',harga:11000,kualitas:90,waktu:95,kat:'Impor'},
+  {nama:'Supplier D',harga:8500, kualitas:75,waktu:80,kat:'Lokal'},
+];
+let sortKey='nama',lastScored=[];
+
+function initials(n){return n.split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2)}
+function fmt(n){return Number(n).toLocaleString('id-ID')}
+
+function renderList(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  let d=[...data].filter(s=>s.nama.toLowerCase().includes(q));
+  if(sortKey==='nama') d.sort((a,b)=>a.nama.localeCompare(b.nama));
+  else d.sort((a,b)=>sortKey==='harga'?a.harga-b.harga:b[sortKey]-a[sortKey]);
+  document.getElementById('kn-count').textContent=data.length;
+  const el=document.getElementById('slist');
+  if(!d.length){el.innerHTML='<div class="empty"><i class="ti ti-building-off"></i>Tidak ada supplier ditemukan.</div>';return}
+  el.innerHTML=d.map(s=>{
+    const i=data.indexOf(s);
+    return`<div class="scard">
+      <div class="ava">${initials(s.nama)}</div>
+      <div class="sinfo">
+        <div class="sname">${s.nama} <span style="font-size:10px;background:rgba(255,255,255,0.08);color:#909090;padding:1px 8px;border-radius:20px;font-weight:600">${s.kat}</span></div>
+        <div class="stags">
+          <span class="tg"><i class="ti ti-tag" style="font-size:10px"></i>Rp ${fmt(s.harga)}/kg</span>
+          <span class="tg"><i class="ti ti-star" style="font-size:10px"></i>Kualitas ${s.kualitas}</span>
+          <span class="tg"><i class="ti ti-clock" style="font-size:10px"></i>Waktu ${s.waktu}</span>
+        </div>
+      </div>
+      <div class="sactions">
+        <button class="ibtn" onclick="editS(${i})" title="Edit ${s.nama}">Edit</button>
+        <button class="ibtn dbtn" onclick="delS(${i})" title="Hapus ${s.nama}">Hapus</button>
+      </div>
+    </div>`
+  }).join('');
+}
+
+function delS(i){const nm=data[i].nama;data.splice(i,1);renderList();clearKPI();toast(`'${nm}' dihapus`)}
+
+function editS(i){
+  const s=data[i];
+  document.getElementById('fn').value=s.nama;
+  document.getElementById('fh').value=s.harga;
+  document.getElementById('fk').value=s.kualitas;
+  document.getElementById('fw').value=s.waktu;
+  document.getElementById('fcat').value=s.kat;
+  data.splice(i,1);
+  go('tambah',document.querySelectorAll('.nb')[1]);
+  toast('Edit data – simpan ulang untuk memperbarui');
+}
+
+function addS(){
+  const n=document.getElementById('fn').value.trim();
+  const h=parseFloat(document.getElementById('fh').value);
+  const k=parseFloat(document.getElementById('fk').value);
+  const w=parseFloat(document.getElementById('fw').value);
+  const kat=document.getElementById('fcat').value;
+  const err=document.getElementById('ferr');
+  let msg='';
+  if(!n) msg='Nama supplier tidak boleh kosong.';
+  else if(data.find(s=>s.nama===n)) msg=`Nama '${n}' sudah digunakan.`;
+  else if(isNaN(h)||h<=0) msg='Harga harus angka positif.';
+  else if(isNaN(k)||k<0||k>100) msg='Skor kualitas harus 0–100.';
+  else if(isNaN(w)||w<0||w>100) msg='Skor waktu harus 0–100.';
+  if(msg){err.textContent=msg;err.style.display='block';return}
+  err.style.display='none';
+  data.push({nama:n,harga:h,kualitas:k,waktu:w,kat});
+  ['fn','fh','fk','fw'].forEach(id=>document.getElementById(id).value='');
+  clearKPI();
+  toast(`'${n}' berhasil ditambahkan!`);
+  go('daftar',document.querySelectorAll('.nb')[0]);
+}
+
+function setSort(k,btn){
+  sortKey=k;
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderList();
+}
+
+function getW(){return{h:+document.getElementById('wh').value,k:+document.getElementById('wk').value,w:+document.getElementById('ww').value}}
+function updW(){
+  const b=getW();
+  document.getElementById('whv').textContent=b.h+'%';
+  document.getElementById('wkv').textContent=b.k+'%';
+  document.getElementById('wwv').textContent=b.w+'%';
+  const t=b.h+b.k+b.w,tv=document.getElementById('wtv');
+  tv.textContent=t+'%';
+  tv.style.color=t===100?'#a0d0a0':'#f08080';
+}
+
+function calcSAW(){
+  const b=getW();const wh=b.h/100,wk=b.k/100,ww=b.w/100;
+  const minH=Math.min(...data.map(s=>s.harga));
+  const maxQ=Math.max(...data.map(s=>s.kualitas));
+  const maxW=Math.max(...data.map(s=>s.waktu));
+  return data.map(s=>{
+    const rh=minH/s.harga,rk=s.kualitas/maxQ,rw=s.waktu/maxW;
+    return{...s,rh,rk,rw,v:wh*rh+wk*rk+ww*rw};
+  }).sort((a,b)=>b.v-a.v);
+}
+
+function runSAW(){
+  const warn=document.getElementById('awarn'),aw=document.getElementById('awt'),rl=document.getElementById('rlist');
+  if(data.length<2){aw.textContent='Minimal 2 supplier diperlukan.';warn.style.display='flex';rl.innerHTML='';return}
+  const b=getW();
+  if(b.h+b.k+b.w!==100){aw.textContent='Total bobot harus 100%. Sesuaikan di tab Bobot.';warn.style.display='flex';rl.innerHTML='';return}
+  warn.style.display='none';
+  lastScored=calcSAW();
+  const maxV=lastScored[0].v,minV=lastScored[lastScored.length-1].v;
+  const avgV=lastScored.reduce((s,x)=>s+x.v,0)/lastScored.length;
+  document.getElementById('kn-best').textContent=lastScored[0].nama.replace('Supplier ','S.');
+  document.getElementById('kn-avg').textContent=avgV.toFixed(3);
+  document.getElementById('kn-range').textContent=(maxV-minV).toFixed(3);
+  rl.innerHTML='<p class="sect-lbl">Hasil perangkingan SAW</p>'+lastScored.map((s,i)=>{
+    const pct=Math.round((s.v/maxV)*100);
+    return`<div class="rcard${i===0?' top1':''}">
+      <div class="rnk${i===0?' rnk-1':''}">${i+1}</div>
+      <div class="rinfo">
+        <div class="rname">${s.nama}${i===0?'<span class="btag"><i class="ti ti-trophy" style="font-size:10px"></i>Terbaik</span>':''}</div>
+        <div class="rbar"><div class="${i===0?'rbar-fill rbar-fill-1':'rbar-fill'}" style="width:${pct}%"></div></div>
+      </div>
+      <div class="rscore">${s.v.toFixed(4)}</div>
+    </div>`
+  }).join('');
+  renderGrafik();renderDetail();
+}
+
+function renderGrafik(){
+  if(!lastScored.length)return;
+  const shades=['#d4d4d4','#a0a0a0','#787878','#565656'];
+  const ba=document.getElementById('bar-chart-area');
+  const maxV=Math.max(...lastScored.map(s=>s.v));
+  ba.innerHTML=`<div class="hist-bars">
+    ${lastScored.map((s,i)=>{
+      const h=Math.round((s.v/maxV)*100);
+      return`<div class="hbar-wrap">
+        <span class="hbar-val">${s.v.toFixed(3)}</span>
+        <div class="hbar" style="height:${h}%;background:${shades[i%4]}"></div>
+        <span class="hbar-lbl">${s.nama.replace('Supplier ','S.')}</span>
+      </div>`
+    }).join('')}
+  </div>`;
+  const ra=document.getElementById('radar-area');
+  const CRIT=[{k:'harga',lbl:'Harga (norm)',inv:true},{k:'kualitas',lbl:'Kualitas'},{k:'waktu',lbl:'Ketepatan Waktu'}];
+  ra.innerHTML=CRIT.map(c=>{
+    const vals=lastScored.map(s=>c.inv?s.rh:(c.k==='kualitas'?s.rk:s.rw));
+    const maxV2=Math.max(...vals)||1;
+    return`<div class="radar-row">
+      <div class="radar-label">${c.lbl}</div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        ${lastScored.map((s,i)=>{
+          const v=vals[i];const pct=Math.round((v/maxV2)*100);
+          return`<div class="mini-bar-row">
+            <span class="mini-name">${s.nama.replace('Supplier ','S.')}</span>
+            <div class="mini-track"><div class="mini-fill" style="width:${pct}%"></div></div>
+            <span class="mini-val">${v.toFixed(2)}</span>
+          </div>`
+        }).join('')}
+      </div>
+    </div>`
+  }).join('');
+  const da=document.getElementById('donut-area');
+  const avgQ=Math.round(data.reduce((s,x)=>s+x.kualitas,0)/data.length);
+  const avgW=Math.round(data.reduce((s,x)=>s+x.waktu,0)/data.length);
+  const avgH=Math.round(data.reduce((s,x)=>s+x.harga,0)/data.length);
+  da.innerHTML=[
+    {val:avgQ,lbl:'Rata-rata kualitas',icon:'ti-star'},
+    {val:avgW,lbl:'Rata-rata waktu',icon:'ti-clock'},
+    {val:'Rp '+fmt(avgH),lbl:'Rata-rata harga',icon:'ti-tag'},
+  ].map(item=>`
+    <div style="flex:1;min-width:110px;background:var(--bg2);border-radius:var(--radius-sm);padding:14px;text-align:center;border:0.5px solid var(--border)">
+      <div style="font-size:24px;font-weight:700;color:var(--txt)">${item.val}</div>
+      <div style="font-size:11px;color:var(--txt2);margin-top:4px;font-weight:600"><i class="ti ${item.icon}" style="font-size:11px"></i> ${item.lbl}</div>
+    </div>`).join('');
+}
+
+function renderDetail(){
+  if(!lastScored.length)return;
+  const dt=document.getElementById('detail-table');
+  const HDR=['Supplier','r Harga','r Kualitas','r Waktu','V Harga','V Kualitas','V Waktu','Total V'];
+  const b=getW();const wh=b.h/100,wk=b.k/100,ww=b.w/100;
+  dt.innerHTML=`<table style="width:100%;font-size:11px;border-collapse:collapse;min-width:480px">
+    <thead><tr>${HDR.map(h=>`<th style="text-align:left;padding:7px 8px;background:var(--bg3);color:var(--txt);font-weight:700;border-bottom:0.5px solid var(--border)">${h}</th>`).join('')}</tr></thead>
+    <tbody>${lastScored.map((s,i)=>`<tr style="background:${i%2===0?'var(--bg2)':'var(--card)'}">
+      <td style="padding:7px 8px;font-weight:700;color:var(--txt)">${s.nama}</td>
+      <td style="padding:7px 8px;color:var(--txt2)">${s.rh.toFixed(4)}</td>
+      <td style="padding:7px 8px;color:var(--txt2)">${s.rk.toFixed(4)}</td>
+      <td style="padding:7px 8px;color:var(--txt2)">${s.rw.toFixed(4)}</td>
+      <td style="padding:7px 8px;color:var(--txt2)">${(wh*s.rh).toFixed(4)}</td>
+      <td style="padding:7px 8px;color:var(--txt2)">${(wk*s.rk).toFixed(4)}</td>
+      <td style="padding:7px 8px;color:var(--txt2)">${(ww*s.rw).toFixed(4)}</td>
+      <td style="padding:7px 8px;font-weight:700;color:${i===0?'var(--txt)':'var(--txt2)'}">${s.v.toFixed(4)}${i===0?' ★':''}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function clearKPI(){
+  ['kn-best','kn-avg','kn-range'].forEach(id=>document.getElementById(id).textContent='–');
+  lastScored=[];
+  ['rlist','bar-chart-area','radar-area','donut-area','detail-table'].forEach(id=>document.getElementById(id).innerHTML='');
+}
+
+function go(name,btn){
+  const names=['daftar','tambah','bobot','analisis','grafik','detail'];
+  names.forEach(n=>document.getElementById('pane-'+n).classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pane-'+name).classList.add('on');
+  btn.classList.add('on');
+  if(name==='daftar') renderList();
+  if(name==='grafik'&&lastScored.length) renderGrafik();
+  if(name==='detail'&&lastScored.length) renderDetail();
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+renderList();
+</script>
+</body>
+</html>
